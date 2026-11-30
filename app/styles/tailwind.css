@@ -3,41 +3,87 @@
 @import "tailwindcss";
 
 /* =============================================
-   TARTIQUE — GLOBAL DESIGN SYSTEM
+   TARTIQUE — LIGHT THEME
    ============================================= */
 
+:root {
+  color-scheme: light;
+
+  --theme-canvas: #e9e4da;
+  --theme-paper: #f7f3eb;
+  --theme-paper-light: #fcfaf5;
+  --theme-paper-dark: #d4cbbd;
+
+  --theme-ink: #29251f;
+  --theme-muted: #776d60;
+  --theme-line: #c8c0b3;
+  --theme-stone: #a59b8b;
+
+  --theme-accent: #c43d26;
+  --theme-bronze: #82715d;
+  --theme-oxblood: #542721;
+  --theme-inverse: #111110;
+  --theme-inverse-ink: #e8e1d2;
+}
+
+/* =============================================
+   TARTIQUE — DARK THEME
+   ============================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --theme-canvas: #111110;
+  --theme-paper: #1c1b18;
+  --theme-paper-light: #282622;
+  --theme-paper-dark: #080808;
+
+  --theme-ink: #e8e1d2;
+  --theme-muted: #b6afa3;
+  --theme-line: #403a33;
+  --theme-stone: #82715d;
+
+  --theme-accent: #c68b73;
+  --theme-bronze: #82715d;
+  --theme-oxblood: #542721;
+  --theme-inverse: #e8e1d2;
+  --theme-inverse-ink: #111110;
+}
+
+/* =============================================
+   TAILWIND DESIGN TOKENS
+   ============================================= */
+
+@theme inline {
+  --color-canvas: var(--theme-canvas);
+  --color-paper: var(--theme-paper);
+  --color-paper-light: var(--theme-paper-light);
+  --color-paper-dark: var(--theme-paper-dark);
+
+  --color-ink: var(--theme-ink);
+  --color-muted: var(--theme-muted);
+  --color-line: var(--theme-line);
+  --color-stone: var(--theme-stone);
+
+  --color-accent: var(--theme-accent);
+  --color-bronze: var(--theme-bronze);
+  --color-oxblood: var(--theme-oxblood);
+  --color-inverse: var(--theme-inverse);
+  --color-inverse-ink: var(--theme-inverse-ink);
+}
+
 @theme {
-  /* Brand palette */
-
-  --color-canvas: #e6e2d9;
-  --color-paper: #f3efe6;
-  --color-paper-light: #faf7ef;
-  --color-paper-dark: #d4cbbd;
-
-  --color-ink: #22221f;
-  --color-muted: #827c71;
-  --color-line: #c8c0b3;
-  --color-stone: #a59b8b;
---color-canvas: #e9e4da;
---color-paper: #f7f3eb;
---color-paper-light: #fcfaf5;
---color-paper-dark: #d4cbbd;
-
---color-ink: #29251f;
---color-muted: #776d60;
---color-line: #c8c0b3;
---color-stone: #a59b8b;
-
---color-accent: #c43d26;
-  /* Typography */
-
   --font-display: "Bodoni Moda", "Times New Roman", serif;
   --font-body: "DM Sans", Arial, sans-serif;
 
-  /* Transitions */
-
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Theme-based Tailwind dark variant */
+
+@custom-variant dark (
+  &:where([data-theme="dark"], [data-theme="dark"] *)
+);
 
 /* =============================================
    GLOBAL BASE STYLES
@@ -54,16 +100,24 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+
+    background-color: var(--theme-canvas);
   }
 
   body {
     margin: 0;
     min-width: 320px;
     min-height: 100dvh;
-    background-color: var(--color-canvas);
-    color: var(--color-ink);
+
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+
     font-family: var(--font-body);
     font-weight: 400;
+
+    transition:
+      background-color 400ms var(--ease-editorial),
+      color 400ms var(--ease-editorial);
   }
 
   h1,
@@ -92,13 +146,13 @@
   }
 
   ::selection {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--theme-ink);
+    color: var(--theme-paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-muted);
-    outline-offset: -4px;
+    outline: 2px solid var(--theme-muted);
+    outline-offset: 4px;
   }
 }
 

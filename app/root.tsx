@@ -1,299 +1,293 @@
 import {
-	data,
-	Link,
-	Links,
-	Meta,
-	NavLink,
-	Outlet,
-	ScrollRestoration,
-	useLoaderData,
+  data,
+  isRouteErrorResponse,
+  Link,
+  Links,
+  Meta,
+  Outlet,
+  ScrollRestoration,
+  useLoaderData,
+  useRouteError,
 } from 'react-router'
 
 import type { Route } from './+types/root'
+
 import faviconAssetUrl from './assets/favicons/favicon.svg'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
+
+import ThemeToggle from './components/theme-toggle'
+
 import { getEnv } from './utils/env.server'
 import { getDomainUrl } from './utils/misc'
 
-export const links: Route.LinksFunction = () => [
-	{
-		rel: 'icon',
-		type: 'image/svg+xml',
-		href: faviconAssetUrl,
-	},
-	{
-		rel: 'preconnect',
-		href: 'https://fonts.googleapis.com',
-	},
-	{
-		rel: 'preconnect',
-		href: 'https://fonts.gstatic.com',
-		crossOrigin: 'anonymous',
-	},
-	{
-		rel: 'stylesheet',
-		href: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap',
-	},
-	{
-		rel: 'preload',
-		href: tailwindStyleSheetUrl,
-		as: 'style',
-	},
-	{
-		rel: 'stylesheet',
-		href: tailwindStyleSheetUrl,
-	},
+// =============================================
+// TARTIQUE — METADATA
+// =============================================
+
+export const meta: Route.MetaFunction = () => [
+  {
+    title: 'TARTIQUE | Art Meets Living',
+  },
+  {
+    name: 'description',
+    content:
+      'Discover a curated world of art, furniture and objects. Tartique explores the intersection of artistic expression and contemporary living.',
+  },
 ]
 
-export async function loader({ request }: Route.LoaderArgs) {
-	return data({
-		requestInfo: {
-			origin: getDomainUrl(request),
-			path: new URL(request.url).pathname,
-		},
-		ENV: getEnv(),
-	})
+// =============================================
+// GLOBAL STYLES & ASSETS
+// =============================================
+
+export const links: Route.LinksFunction = () => [
+  {
+    rel: 'icon',
+    type: 'image/svg+xml',
+    href: faviconAssetUrl,
+  },
+  {
+    rel: 'preconnect',
+    href: 'https://fonts.googleapis.com',
+  },
+  {
+    rel: 'preconnect',
+    href: 'https://fonts.gstatic.com',
+    crossOrigin: 'anonymous',
+  },
+  {
+    rel: 'preload',
+    href: tailwindStyleSheetUrl,
+    as: 'style',
+  },
+  {
+    rel: 'stylesheet',
+    href: tailwindStyleSheetUrl,
+  },
+]
+
+// =============================================
+// ROOT LOADER
+// =============================================
+
+export async function loader({
+  request,
+}: Route.LoaderArgs) {
+  return data({
+    requestInfo: {
+      origin: getDomainUrl(request),
+      path: new URL(request.url).pathname,
+    },
+    ENV: getEnv(),
+  })
 }
+
+// =============================================
+// INITIAL THEME
+// Runs before the website is painted.
+// =============================================
+
+const themeScript = `
+  (function () {
+    var theme;
+
+    try {
+      theme = localStorage.getItem('tartique-theme');
+    } catch (error) {}
+
+    if (theme !== 'light' && theme !== 'dark') {
+      theme = window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    }
+
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+`
+
+// =============================================
+// DOCUMENT
+// =============================================
 
 function Document({
-	children,
-	env = {},
+  children,
+  env = {},
 }: {
-	children: React.ReactNode
-	env?: Record<string, string | undefined>
+  children: React.ReactNode
+  env?: Record<string, string | undefined>
 }) {
-	return (
-		<html lang="en">
-			<head>
-				<meta charSet="utf-8" />
-				<meta
-					name="viewport"
-					content="width=device-width, initial-scale=1"
-				/>
+  return (
+    <html
+      lang="en"
+      suppressHydrationWarning
+    >
+      <head>
+        <meta charSet="utf-8" />
 
-				<Meta />
-				<Links />
-			</head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1"
+        />
 
-			<body className="min-h-svh bg-[#F3EEDF] text-[#171715]">
-				{children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: themeScript,
+          }}
+        />
 
-				<script
-					dangerouslySetInnerHTML={{
-						__html: `window.ENV = ${JSON.stringify(env)}`,
-					}}
-				/>
+        <Meta />
+        <Links />
+      </head>
 
-				<ScrollRestoration />
-			</body>
-		</html>
-	)
+      <body className="min-h-svh bg-canvas text-ink font-body">
+        {children}
+
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.ENV = ${JSON.stringify(env).replace(
+              /</g,
+              '\\u003c',
+            )}`,
+          }}
+        />
+
+        <ScrollRestoration />
+      </body>
+    </html>
+  )
 }
 
-const navigation = [
-	{ label: 'Shop', href: '/shop' },
-	{ label: 'Women', href: '/women' },
-	{ label: 'Men', href: '/men' },
-	{ label: 'Collections', href: '/collections' },
-	{ label: 'Watches', href: '/watches' },
-	{ label: 'Gifts', href: '/gifts' },
-]
+// =============================================
+// GLOBAL LAYOUT
+// =============================================
 
-function Header() {
-	return (
-		<>
-			<div className="flex h-8 items-center justify-center bg-[#171715] px-4 text-center text-[10px] font-medium tracking-[0.16em] text-[#F3EEDF] uppercase">
-				Complimentary delivery on selected orders
-			</div>
+export function Layout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  const loaderData =
+    useLoaderData<typeof loader | null>()
 
-			 
-				<div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8 lg:px-12">
-					<nav className="hidden items-center gap-7 lg:flex">
-						{navigation.map((item) => (
-							<NavLink
-								key={item.href}
-								to={item.href}
-								className={({ isActive }) =>
-									`relative text-[11px] font-medium tracking-[0.13em] uppercase transition-opacity duration-300 hover:opacity-50 ${
-										isActive ? 'text-[#641E26]' : ''
-									}`
-								}
-							>
-								{item.label}
-							</NavLink>
-						))}
-					</nav>
+  return (
+    <Document env={loaderData?.ENV}>
+      <div className="relative flex min-h-svh flex-col">
 
-					<button
-						type="button"
-						className="justify-self-start text-[11px] tracking-[0.14em] uppercase lg:hidden"
-						aria-label="Open menu"
-					>
-						Menu
-					</button>
+        {/* Temporary theme control.
+            Will move into the Tartique header. */}
 
-					<Link
-						to="/"
-						className="justify-self-center font-[var(--font-display)] text-[27px] font-medium tracking-[0.12em] uppercase"
-					>
-						Odyssey
-					</Link>
+        <div
+          className="
+            fixed right-5 top-5 z-50
+            sm:right-8 sm:top-8
+          "
+        >
+          <ThemeToggle />
+        </div>
 
-					<div className="flex items-center justify-end gap-5">
-						<Link
-							to="/search"
-							className="hidden text-[10px] tracking-[0.14em] uppercase sm:block"
-						>
-							Search
-						</Link>
+        <main className="grow">
+          {children}
+        </main>
 
-						<Link
-							to="/account"
-							className="hidden text-[10px] tracking-[0.14em] uppercase md:block"
-						>
-							Account
-						</Link>
-
-						<Link
-							to="/wishlist"
-							className="hidden text-[10px] tracking-[0.14em] uppercase md:block"
-						>
-							Wishlist
-						</Link>
-
-						<Link
-							to="/bag"
-							className="text-[10px] tracking-[0.14em] uppercase"
-						>
-							Bag (0)
-						</Link>
-					</div>
-				</div>
-			 
-		</>
-	)
+      </div>
+    </Document>
+  )
 }
 
-function Footer() {
-	return (
-		 
-			<div className="mx-auto max-w-[1600px]">
-				<div className="grid gap-14 border-b border-[#F3EEDF]/20 pb-20 md:grid-cols-2 lg:grid-cols-4">
-					<div>
-						<p className="font-[var(--font-display)] text-4xl text-[#F3EEDF]">
-							Odyssey
-						</p>
-
-						<p className="mt-5 max-w-xs text-sm leading-6 text-[#F3EEDF]/60">
-							Contemporary silver jewelry and watches, designed with permanence
-							in mind.
-						</p>
-					</div>
-
-					<div>
-						<p className="ui-label text-[#F3EEDF]">Shop</p>
-
-						<div className="mt-6 flex flex-col gap-3 text-sm text-[#F3EEDF]/65">
-							<Link to="/women">Women</Link>
-							<Link to="/men">Men</Link>
-							<Link to="/shop">Jewelry</Link>
-							<Link to="/watches">Watches</Link>
-							<Link to="/new-arrivals">New Arrivals</Link>
-						</div>
-					</div>
-
-					<div>
-						<p className="ui-label text-[#F3EEDF]">Customer Care</p>
-
-						<div className="mt-6 flex flex-col gap-3 text-sm text-[#F3EEDF]/65">
-							<Link to="/contact">Contact</Link>
-							<Link to="/shipping">Shipping & Delivery</Link>
-							<Link to="/returns">Returns</Link>
-							<Link to="/size-guide">Size Guide</Link>
-							<Link to="/care">Jewelry Care</Link>
-						</div>
-					</div>
-
-					<div>
-						<p className="ui-label text-[#F3EEDF]">Private Access</p>
-
-						<p className="mt-6 max-w-sm text-sm leading-6 text-[#F3EEDF]/60">
-							Discover new collections, private releases and stories from our
-							house.
-						</p>
-
-						<form className="mt-6 flex border-b border-[#F3EEDF]/40 pb-3">
-							<input
-								type="email"
-								placeholder="Email address"
-								aria-label="Email address"
-								className="min-w-0 flex-1 bg-transparent text-sm text-[#F3EEDF] outline-none placeholder:text-[#F3EEDF]/40"
-							/>
-
-							<button
-								type="submit"
-								className="text-sm text-[#F3EEDF]"
-								aria-label="Subscribe"
-							>
-								→
-							</button>
-						</form>
-					</div>
-				</div>
-
-				<div className="flex flex-col gap-5 pt-8 text-[10px] tracking-[0.12em] text-[#F3EEDF]/45 uppercase sm:flex-row sm:items-center sm:justify-between">
-					<p>© {new Date().getFullYear()} Odyssey. All rights reserved.</p>
-
-					<div className="flex gap-5">
-						<Link to="/privacy">Privacy</Link>
-						<Link to="/terms">Terms</Link>
-						<Link to="/cookies">Cookies</Link>
-					</div>
-				</div>
-			</div>
-		 
-	)
-}
-
-export function Layout({ children }: { children: React.ReactNode }) {
-	const loaderData = useLoaderData<typeof loader | null>()
-
-	return (
-		<Document env={loaderData?.ENV}>
-			<div className="flex min-h-svh flex-col">
-			 
-
-				<main className="grow">{children}</main>
-
-			 
-			</div>
-		</Document>
-	)
-}
+// =============================================
+// APPLICATION
+// =============================================
 
 export default function App() {
-	return <Outlet />
+  return <Outlet />
 }
 
+// =============================================
+// ERROR BOUNDARY
+// =============================================
+
 export function ErrorBoundary() {
-	return (
-		<section className="flex min-h-[70svh] items-center justify-center bg-[#F3EEDF] px-6 text-center">
-			<div>
-				<span className="eyebrow text-[#641E26]">404</span>
+  const error = useRouteError()
 
-				<h1 className="mt-5">Page Not Found</h1>
+  const status = isRouteErrorResponse(error)
+    ? error.status
+    : 500
 
-				<p className="mx-auto mt-6 max-w-md">
-					The page you're looking for doesn't appear to exist.
-				</p>
+  const notFound = status === 404
 
-				<Link
-					to="/"
-					className="mt-8 inline-flex border-b border-[#171715] pb-1 text-xs tracking-[0.16em] uppercase"
-				>
-					Return Home
-				</Link>
-			</div>
-		</section>
-	)
+  return (
+    <section
+      className="
+        relative flex min-h-svh items-center
+        justify-center overflow-hidden
+        bg-canvas px-6 text-center
+      "
+    >
+      {/* Background typography */}
+
+      <span
+        aria-hidden="true"
+        className="
+          pointer-events-none absolute left-1/2
+          top-1/2 -translate-x-1/2 -translate-y-1/2
+          select-none font-display
+          text-[45vw] leading-none text-ink/[0.035]
+        "
+      >
+        {status}
+      </span>
+
+      <div className="relative z-10 max-w-xl">
+
+        <span className="micro-label text-accent">
+          Tartique — {status}
+        </span>
+
+        <h1
+          className="
+            mt-6 font-display text-5xl
+            leading-none tracking-tight
+            sm:text-7xl lg:text-8xl
+          "
+        >
+          {notFound
+            ? 'Beyond the frame.'
+            : 'An unexpected moment.'}
+        </h1>
+
+        <p
+          className="
+            mx-auto mt-8 max-w-sm
+            text-sm leading-relaxed text-muted
+          "
+        >
+          {notFound
+            ? "The page you're looking for is no longer part of our collection."
+            : 'Something unexpected occurred. Please try again.'}
+        </p>
+
+        <Link
+          to="/"
+          className="
+            group mt-10 inline-flex items-center
+            gap-8 border-b border-ink pb-3
+            micro-label
+            transition-colors duration-300
+            hover:border-accent hover:text-accent
+          "
+        >
+          Return to Tartique
+
+          <span
+            className="
+              text-base transition-transform
+              duration-300 group-hover:translate-x-1
+            "
+          >
+            ↗
+          </span>
+        </Link>
+
+      </div>
+    </section>
+  )
 }

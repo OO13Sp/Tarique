@@ -1,59 +1,44 @@
 import { Link } from "react-router";
 
-// ==================================================
-// TARTIQUE — HOMEPAGE METADATA
-// ==================================================
-
 export function meta() {
   return [
-    {
-      title: "TARTIQUE — Art & Objects",
-    },
+    { title: "TARTIQUE — Art & Objects" },
     {
       name: "description",
       content:
         "A curated collection of contemporary art, furniture and objects for living.",
     },
-    {
-      name: "theme-color",
-      content: "#e9e4da",
-    },
+    { name: "theme-color", content: "#e9e4da" },
   ];
 }
-
-// ==================================================
-// CONSTANTS
-// ==================================================
 
 const BRAND = "TARTIQUE";
 
 const IMAGES = {
-  art: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1600&q=85",
-
-  decor:
-    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85",
+  art: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5",
+  decor: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0",
 };
 
-// ==================================================
-// ARROW ICON
-// ==================================================
+function imageUrl(source: string, width: number) {
+  return `${source}?auto=format&fit=crop&w=${width}&q=82`;
+}
 
-function Arrow({
-  className = "",
-}: {
-  className?: string;
-}) {
+// --------------------------------------------------
+// Icons
+// --------------------------------------------------
+
+function Arrow({ className = "" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 32 32"
+      viewBox="0 0 24 24"
       fill="none"
       aria-hidden="true"
       className={className}
     >
       <path
-        d="M5 27L27 5M9 5H27V23"
+        d="M5 19 19 5M5 5h14v14"
         stroke="currentColor"
-        strokeWidth="1.4"
+        strokeWidth="1.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
@@ -61,943 +46,74 @@ function Arrow({
   );
 }
 
-// ==================================================
-// BOOK COVER AND OUTER PAPER EDGES
-// ==================================================
-
-function BookEdges() {
-  return (
-    <div
-      aria-hidden="true"
-      className="
-        pointer-events-none
-        absolute inset-0
-        -z-10
-      "
-    >
-      {/* Outer hardcover */}
-
-      <div
-        className="
-          absolute
-          -inset-x-[4px]
-          -top-[2px]
-          bottom-[5px]
-          rounded-[3px]
-          bg-[#bfb4a3]
-          shadow-[0_15px_40px_-18px_rgba(41,37,31,0.25)]
-          sm:-inset-x-[5px]
-          lg:-inset-x-[7px]
-        "
-      />
-
-      {/* Left stacked paper edges */}
-
-      <div
-        className="
-          absolute
-          -left-[3px]
-          top-0 bottom-[12px]
-          w-[4px]
-          bg-[#e3dbce]
-          sm:-left-[4px]
-          sm:w-[5px]
-          lg:-left-[6px]
-          lg:w-[7px]
-        "
-      >
-        {[1, 3, 5].map((position) => (
-          <span
-            key={position}
-            className="
-              absolute inset-y-0
-              w-px bg-[#b9ae9d]/40
-            "
-            style={{
-              left: `${position}px`,
-            }}
-          />
-        ))}
-      </div>
-
-      {/* Right stacked paper edges */}
-
-      <div
-        className="
-          absolute
-          -right-[3px]
-          top-0 bottom-[12px]
-          w-[4px]
-          bg-[#e3dbce]
-          sm:-right-[4px]
-          sm:w-[5px]
-          lg:-right-[6px]
-          lg:w-[7px]
-        "
-      >
-        {[1, 3, 5].map((position) => (
-          <span
-            key={position}
-            className="
-              absolute inset-y-0
-              w-px bg-[#b9ae9d]/40
-            "
-            style={{
-              right: `${position}px`,
-            }}
-          />
-        ))}
-      </div>
-    </div>
-  );
-}
-
-// ==================================================
-// CURVED UPPER PAPER EDGES
-// ==================================================
-
-function BookTopEdges() {
-  return (
-    <div
-      aria-hidden="true"
-      className="
-        pointer-events-none
-        absolute inset-x-0
-        -top-[7px]
-        z-40 h-[8px]
-        sm:-top-[11px]
-        sm:h-[12px]
-        lg:-top-[15px]
-        lg:h-[16px]
-      "
-    >
-      <svg
-        viewBox="0 0 1600 24"
-        preserveAspectRatio="none"
-        className="block h-full w-full"
-      >
-        <defs>
-          {/* Soft paper surface shading */}
-
-          <linearGradient
-            id="top-paper-gradient"
-            x1="0%"
-            y1="0%"
-            x2="0%"
-            y2="100%"
-          >
-            <stop
-              offset="0%"
-              stopColor="#fcfaf5"
-            />
-
-            <stop
-              offset="100%"
-              stopColor="#f7f3eb"
-            />
-          </linearGradient>
-
-          {/* Subtle central binding shading */}
-
-          <linearGradient
-            id="top-binding-gradient"
-            x1="0%"
-            y1="0%"
-            x2="100%"
-            y2="0%"
-          >
-            <stop
-              offset="0%"
-              stopColor="#776d60"
-              stopOpacity="0"
-            />
-
-            <stop
-              offset="50%"
-              stopColor="#776d60"
-              stopOpacity="0.12"
-            />
-
-            <stop
-              offset="100%"
-              stopColor="#776d60"
-              stopOpacity="0"
-            />
-          </linearGradient>
-        </defs>
-
-        {/* Rear paper layer */}
-
-        <path
-          d="
-            M 0 18
-
-            C 220 5,
-              500 5,
-              750 23
-
-            H 850
-
-            C 1100 5,
-              1380 5,
-              1600 18
-
-            V 24
-            H 0
-            Z
-          "
-          fill="#d4cbbd"
-        />
-
-        {/* Middle paper layer */}
-
-        <path
-          d="
-            M 0 14
-
-            C 220 1,
-              500 2,
-              750 22
-
-            H 850
-
-            C 1100 2,
-              1380 1,
-              1600 14
-
-            V 24
-            H 0
-            Z
-          "
-          fill="#e9e2d6"
-          stroke="#c8c0b3"
-          strokeWidth="0.4"
-          vectorEffect="non-scaling-stroke"
-        />
-
-        {/* Main upper paper surface */}
-
-        <path
-          d="
-            M 0 10
-
-            C 220 -3,
-              500 -2,
-              750 21
-
-            H 850
-
-            C 1100 -2,
-              1380 -3,
-              1600 10
-
-            V 24
-            H 0
-            Z
-          "
-          fill="url(#top-paper-gradient)"
-          stroke="#d8d0c3"
-          strokeWidth="0.45"
-          vectorEffect="non-scaling-stroke"
-        />
-
-        {/* Central crease */}
-
-        <path
-          d="
-            M 750 21
-            H 850
-            V 24
-            H 750
-            Z
-          "
-          fill="url(#top-binding-gradient)"
-        />
-      </svg>
-    </div>
-  );
-}
-
-// ==================================================
-// OUTER PAGE SHADING
-// ==================================================
-
-function OuterPageShading() {
-  return (
-    <div
-      aria-hidden="true"
-      className="
-        pointer-events-none
-        absolute inset-0
-        z-40
-      "
-    >
-      {/* Left page edge shading */}
-
-      <div
-        className="
-          absolute inset-y-0 left-0
-          w-[8px]
-          bg-linear-to-r
-          from-[#776d60]/[0.07]
-          to-transparent
-          lg:w-[14px]
-        "
-      />
-
-      {/* Right page edge shading */}
-
-      <div
-        className="
-          absolute inset-y-0 right-0
-          w-[8px]
-          bg-linear-to-l
-          from-[#776d60]/[0.07]
-          to-transparent
-          lg:w-[14px]
-        "
-      />
-
-      {/* Upper paper highlight */}
-
-      <div
-        className="
-          absolute inset-x-0 top-0
-          h-px bg-white/50
-        "
-      />
-
-      {/* Left edge highlight */}
-
-      <div
-        className="
-          absolute inset-y-0 left-0
-          w-px bg-white/70
-        "
-      />
-
-      {/* Right edge highlight */}
-
-      <div
-        className="
-          absolute inset-y-0 right-0
-          w-px bg-white/70
-        "
-      />
-    </div>
-  );
-}
-
-// ==================================================
-// SUBTLE BOTTOM PAPER EDGES
-// ==================================================
-
-function PaperLayers() {
-  const layers = [
-    { offset: 15, fill: "#d5cec2" },
-    { offset: 12, fill: "#e5dfd5" },
-    { offset: 9, fill: "#ece6dc" },
-    { offset: 6, fill: "#f0ebe2" },
-    { offset: 3, fill: "#f5f1e9" },
-    { offset: 0, fill: "#f7f3eb" },
-  ];
-
-  return (
-    <div
-      aria-hidden="true"
-      className="
-        pointer-events-none relative
-        h-[18px] w-full shrink-0
-        sm:h-[24px]
-        lg:h-[30px]
-      "
-    >
-      <svg
-        viewBox="0 0 1600 42"
-        preserveAspectRatio="none"
-        className="block h-full w-full"
-      >
-        {/* Underlying catalogue cover */}
-
-        <path
-          d="
-            M 0 0
-            H 1600
-            V 30
-
-            C 1320 38,
-              1050 36,
-              800 29
-
-            C 550 36,
-              280 38,
-              0 30
-
-            Z
-          "
-          fill="#c9c0b3"
-        />
-
-        {/* Individual paper layers */}
-
-        {layers.map(({ offset, fill }) => (
-          <path
-            key={offset}
-            d={`
-              M 0 0
-
-              H 1600
-
-              V ${9 + offset}
-
-              C 1400 ${18 + offset},
-                1100 ${19 + offset},
-                800 ${5 + offset}
-
-              C 500 ${19 + offset},
-                200 ${18 + offset},
-                0 ${9 + offset}
-
-              Z
-            `}
-            fill={fill}
-            stroke="#b8ad9e"
-            strokeOpacity="0.35"
-            strokeWidth="0.6"
-            vectorEffect="non-scaling-stroke"
-          />
-        ))}
-
-        {/* Central crease */}
-
-        <path
-          d="M800 0 V20"
-          stroke="#40372f"
-          strokeOpacity="0.07"
-          strokeWidth="1"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-    </div>
-  );
-}
-
-// ==================================================
-// CENTRAL CATALOGUE SPINE
-// ==================================================
-
-function CatalogueSpine() {
-  return (
-    <div
-      className="
-        relative z-30 flex
-        w-[36px] shrink-0
-        flex-col items-center
-        overflow-hidden
-        bg-[#eee9df]
-        sm:w-[60px]
-        lg:w-[92px]
-        xl:w-[108px]
-      "
-    >
-      {/* Subtle binding shading */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-0
-          bg-[linear-gradient(90deg,rgba(0,0,0,0.045)_0%,transparent_25%,transparent_75%,rgba(0,0,0,0.045)_100%)]
-        "
-      />
-
-      {/* Left binding edge */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          inset-y-0 left-0
-          w-px bg-ink/[0.06]
-        "
-      />
-
-      {/* Right binding edge */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none absolute
-          inset-y-0 right-0
-          w-px bg-ink/[0.06]
-        "
-      />
-
-      {/* Upper vermilion line */}
-
-      <div
-        aria-hidden="true"
-        className="
-          relative z-10 mt-6
-          h-5 w-px shrink-0
-          bg-accent
-          lg:mt-9 lg:h-8
-        "
-      />
-
-      {/* Vertical TARTIQUE branding */}
-
-      <h1
-        aria-label="Tartique"
-        className="
-          relative z-10 flex
-          min-h-0 flex-1 flex-col
-          items-center justify-evenly
-          py-4 font-display
-          text-[clamp(1.25rem,min(3.5vw,5.8vh),3.8rem)]
-          font-medium leading-none
-          tracking-[-0.04em]
-          text-ink
-          lg:py-5
-        "
-      >
-        {BRAND.split("").map((letter, index) => (
-          <span
-            key={index}
-            aria-hidden="true"
-            className="block"
-          >
-            {letter}
-          </span>
-        ))}
-      </h1>
-
-      {/* Lower vermilion line */}
-
-      <div
-        aria-hidden="true"
-        className="
-          relative z-10 mb-6
-          h-5 w-px shrink-0
-          bg-accent
-          lg:mb-9 lg:h-8
-        "
-      />
-    </div>
-  );
-}
-
-// ==================================================
-// ART — LEFT CATALOGUE PAGE
-// ==================================================
-
-function ArtPage() {
-  return (
-    <Link
-      to="/art"
-      aria-label="Explore the art collection"
-      className="
-        group relative flex
-        min-w-0 flex-1 flex-col
-        overflow-hidden bg-paper
-        px-3 pt-5 pb-3
-        sm:px-6 sm:pt-7 sm:pb-4
-        lg:px-10 lg:pt-8 lg:pb-5
-        xl:px-14
-      "
-    >
-      {/* Collection heading */}
-
-      <div className="relative shrink-0">
-        {/* Collection number and description */}
-
-        <div
-          className="
-            flex items-center
-            justify-between
-          "
-        >
-          <div
-            className="
-              flex items-center
-              gap-2 lg:gap-4
-            "
-          >
-            <span className="micro-label text-accent">
-              01
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="
-                hidden h-px w-8
-                bg-accent/50 sm:block
-              "
-            />
-
-            <span
-              className="
-                micro-label hidden
-                text-muted md:block
-              "
-            >
-              The collected works
-            </span>
-          </div>
-
-          <Arrow
-            className="
-              size-4 text-accent
-              transition-transform
-              duration-500 ease-editorial
-              group-hover:-translate-y-1
-              group-hover:translate-x-1
-              sm:size-6 lg:size-8
-            "
-          />
-        </div>
-
-        {/* Main title */}
-
-        <div
-          className="
-            flex items-end
-            pt-3 pb-4
-            sm:pt-4 sm:pb-5
-            lg:pt-5 lg:pb-6
-          "
-        >
-          <h2
-            className="
-              font-display
-              text-[clamp(2.8rem,9vw,10rem)]
-              font-medium
-              leading-[0.95]
-              tracking-[-0.065em]
-              text-ink
-            "
-          >
-            Art
-            <span className="text-accent">.</span>
-          </h2>
-        </div>
-      </div>
-
-      {/* Artwork photography */}
-
-      <div
-        className="
-          relative min-h-0
-          flex-1 overflow-hidden
-          bg-[#c5b9a6]
-        "
-      >
-        <img
-          src={IMAGES.art}
-          alt="Classical floral still life artwork"
-          fetchPriority="high"
-          decoding="async"
-          className="
-            h-full w-full
-            object-cover object-center
-            transition-transform
-            duration-[1200ms]
-            ease-editorial
-            group-hover:scale-[1.035]
-          "
-        />
-      </div>
-
-      {/* Collection footer */}
-
-      <div
-        className="
-          flex shrink-0 items-center
-          justify-between
-          pt-3 lg:pt-4
-        "
-      >
-        <span
-          className="
-            micro-label text-accent
-            transition-opacity
-            group-hover:opacity-70
-          "
-        >
-          Explore art
-        </span>
-
-        <span
-          className="
-            hidden font-display
-            text-sm italic text-muted
-            lg:block
-          "
-        >
-          A world of expression
-        </span>
-      </div>
-
-      {/* Subtle central binding shadow */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-y-0 right-0
-          z-30 w-[3%]
-          bg-linear-to-l
-          from-black/[0.045]
-          to-transparent
-        "
-      />
-    </Link>
-  );
-}
-
-// ==================================================
-// HOME DÉCOR — RIGHT CATALOGUE PAGE
-// ==================================================
-
-function DecorPage() {
-  return (
-    <Link
-      to="/decor"
-      aria-label="Explore the home décor collection"
-      className="
-        group relative flex
-        min-w-0 flex-1 flex-col
-        overflow-hidden bg-paper
-        px-3 pt-5 pb-3
-        sm:px-6 sm:pt-7 sm:pb-4
-        lg:px-10 lg:pt-8 lg:pb-5
-        xl:px-14
-      "
-    >
-      {/* Collection heading */}
-
-      <div className="relative shrink-0">
-        {/* Collection number and description */}
-
-        <div
-          className="
-            flex items-center
-            justify-between
-          "
-        >
-          <div
-            className="
-              flex items-center
-              gap-2 lg:gap-4
-            "
-          >
-            <span className="micro-label text-accent">
-              02
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="
-                hidden h-px w-8
-                bg-accent/50 sm:block
-              "
-            />
-
-            <span
-              className="
-                micro-label hidden
-                text-muted md:block
-              "
-            >
-              Objects for living
-            </span>
-          </div>
-
-          <Arrow
-            className="
-              size-4 text-accent
-              transition-transform
-              duration-500 ease-editorial
-              group-hover:-translate-y-1
-              group-hover:translate-x-1
-              sm:size-6 lg:size-8
-            "
-          />
-        </div>
-
-        {/* Main title */}
-
-        <div
-          className="
-            relative flex items-end
-            pt-3 pb-4
-            sm:pt-4 sm:pb-5
-            lg:pt-5 lg:pb-6
-          "
-        >
-          <h2
-            className="
-              flex min-w-0 flex-col
-              items-start justify-end
-              font-display
-              text-[clamp(2.8rem,9vw,10rem)]
-              font-medium
-              leading-[0.95]
-              tracking-[-0.065em]
-              text-ink
-            "
-          >
-            <span
-              className="
-                absolute
-                left-[2px] top-0
-                -translate-y-[15%]
-                text-[clamp(0.8rem,1.5vw,1.8rem)]
-                font-normal italic
-                leading-none
-                tracking-normal
-                text-accent
-              "
-            >
-              Home
-            </span>
-
-            <span
-              className="
-                text-[0.72em]
-                leading-[1.32]
-                sm:text-[0.8em]
-                sm:leading-[1.1875]
-                lg:text-[0.85em]
-                lg:leading-[1.11765]
-              "
-            >
-              Décor
-            </span>
-          </h2>
-        </div>
-      </div>
-
-      {/* Furniture photography */}
-
-      <div
-        className="
-          relative min-h-0
-          flex-1 overflow-hidden
-          bg-[#b7ab99]
-        "
-      >
-        <img
-          src={IMAGES.decor}
-          alt="Contemporary furniture in a warm interior"
-          decoding="async"
-          className="
-            h-full w-full
-            object-cover object-center
-            transition-transform
-            duration-[1200ms]
-            ease-editorial
-            group-hover:scale-[1.035]
-          "
-        />
-      </div>
-
-      {/* Collection footer */}
-
-      <div
-        className="
-          flex shrink-0 items-center
-          justify-between
-          pt-3 lg:pt-4
-        "
-      >
-        <span
-          className="
-            micro-label text-accent
-            transition-opacity
-            group-hover:opacity-70
-          "
-        >
-          Explore décor
-        </span>
-
-        <span
-          className="
-            hidden font-display
-            text-sm italic text-muted
-            lg:block
-          "
-        >
-          The art of living
-        </span>
-      </div>
-
-      {/* Subtle central binding shadow */}
-
-      <div
-        aria-hidden="true"
-        className="
-          pointer-events-none
-          absolute inset-y-0 left-0
-          z-30 w-[3%]
-          bg-linear-to-r
-          from-black/[0.045]
-          to-transparent
-        "
-      />
-    </Link>
-  );
-}
-
-// ==================================================
-// HOMEPAGE NAVIGATION
-// ==================================================
+// --------------------------------------------------
+// Header
+// --------------------------------------------------
 
 function HomeNavigation() {
   return (
     <header
       className="
-        relative z-50 mx-auto
-        flex w-full max-w-[2100px]
-        items-center justify-between
-        px-4 py-4
-        sm:px-8
-        lg:px-12 lg:py-5
+        mx-auto grid h-full min-h-0
+        w-full max-w-[2000px]
+        grid-cols-[minmax(0,1fr)_104px]
+        grid-rows-[1fr_auto]
+        items-center pb-1
+        md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+        md:grid-rows-1 md:pb-0
       "
     >
-      {/* Brand wordmark */}
-
       <Link
         to="/"
         aria-label="Tartique homepage"
         className="
-          font-display text-2xl
-          font-medium
-          tracking-[-0.055em]
-          text-ink
-          lg:text-3xl
+          col-start-1 row-start-1
+          w-fit self-end
+          font-display
+          text-[clamp(26px,4dvh,32px)]
+          font-medium leading-none
+          tracking-[-0.065em]
+          md:col-start-2
+          md:self-center
+          md:text-center
+          md:text-[clamp(26px,4.7dvh,36px)]
         "
       >
         Tartique
         <span className="text-accent">.</span>
-      </Link>
 
-      {/* Navigation */}
+        <span
+          className="
+            mt-2 hidden
+            font-body text-[8px]
+            font-medium uppercase
+            leading-none tracking-[0.28em]
+            text-muted
+            md:block
+            [@media(max-height:650px)]:hidden
+          "
+        >
+          Art & Objects
+        </span>
+      </Link>
 
       <nav
         aria-label="Main navigation"
         className="
-          flex items-center
-          gap-5 lg:gap-10
+          col-start-1 row-start-2
+          flex min-w-0 items-center gap-5
+          text-[10px] font-medium
+          uppercase tracking-[0.14em]
+          md:row-start-1 md:gap-7
         "
       >
         <Link
           to="/about"
           className="
-            micro-label text-ink
+            flex min-h-7 items-center
             transition-colors
-            duration-300
             hover:text-accent
+            focus-visible:text-accent
           "
         >
           About
@@ -1006,139 +122,761 @@ function HomeNavigation() {
         <Link
           to="/cart"
           className="
-            micro-label text-accent
-            transition-opacity
-            duration-300
-            hover:opacity-60
+            flex min-h-7 items-center gap-2
+            transition-colors
+            hover:text-accent
+            focus-visible:text-accent
           "
         >
-          Bag (0)
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+            className="hidden size-4 md:block"
+          >
+            <path
+              d="M6 8h12l1 12H5L6 8ZM9 9V6a3 3 0 0 1 6 0v3"
+              stroke="currentColor"
+              strokeWidth="1.2"
+              strokeLinejoin="round"
+            />
+          </svg>
+
+          Bag
         </Link>
       </nav>
+
+      {/* Space for the existing root-level theme control. */}
+      <div
+        aria-hidden="true"
+        className="
+          col-start-2 row-start-1 row-span-2
+          h-10 w-[104px] justify-self-end
+          md:col-start-3 md:row-span-1
+          md:w-[140px]
+        "
+      />
     </header>
   );
 }
 
-// ==================================================
-// CATALOGUE INDEX
-// ==================================================
+// --------------------------------------------------
+// Cover and thin outer paper edges
+// --------------------------------------------------
 
-function CatalogueIndex() {
+function BookCover() {
+  return (
+    <div
+      aria-hidden="true"
+      className="
+        pointer-events-none
+        absolute inset-0 -z-10
+      "
+    >
+      <div
+        className="
+          absolute -inset-x-1
+          -top-px bottom-[5px]
+          rounded-[2px]
+          bg-[#bfb4a3]
+          shadow-[0_18px_40px_-20px_rgba(41,37,31,0.30)]
+          sm:-inset-x-[5px]
+          lg:-inset-x-[7px]
+        "
+      />
+
+      <div
+        className="
+          absolute -left-[3px]
+          top-0 bottom-[12px]
+          w-[3px]
+          bg-[repeating-linear-gradient(90deg,#e8e1d5_0px,#e8e1d5_1px,#c5bbab_1px,#c5bbab_2px)]
+          sm:-left-1 sm:w-1
+          lg:-left-[6px] lg:w-[6px]
+        "
+      />
+
+      <div
+        className="
+          absolute -right-[3px]
+          top-0 bottom-[12px]
+          w-[3px]
+          bg-[repeating-linear-gradient(90deg,#e8e1d5_0px,#e8e1d5_1px,#c5bbab_1px,#c5bbab_2px)]
+          sm:-right-1 sm:w-1
+          lg:-right-[6px] lg:w-[6px]
+        "
+      />
+    </div>
+  );
+}
+
+// --------------------------------------------------
+// Subtle curved top edges
+// --------------------------------------------------
+
+function BookTopEdges() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1600 24"
+      preserveAspectRatio="none"
+      className="
+        pointer-events-none
+        absolute inset-x-0
+        -top-[7px] z-20
+        block h-2 w-full
+        sm:-top-[11px] sm:h-3
+        lg:-top-[15px] lg:h-4
+      "
+    >
+      <path
+        d="
+          M0 18
+          C220 5 500 5 750 23
+          H850
+          C1100 5 1380 5 1600 18
+          V24 H0 Z
+        "
+        fill="#d4cbbd"
+      />
+
+      <path
+        d="
+          M0 14
+          C220 1 500 2 750 22
+          H850
+          C1100 2 1380 1 1600 14
+          V24 H0 Z
+        "
+        fill="#e9e2d6"
+        stroke="#c8c0b3"
+        strokeWidth="0.4"
+        vectorEffect="non-scaling-stroke"
+      />
+
+      <path
+        d="
+          M0 10
+          C220 -3 500 -2 750 21
+          H850
+          C1100 -2 1380 -3 1600 10
+          V24 H0 Z
+        "
+        fill="var(--color-paper, #f7f3eb)"
+        stroke="#d8d0c3"
+        strokeWidth="0.4"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
+  );
+}
+
+// --------------------------------------------------
+// Bottom paper layers
+// --------------------------------------------------
+
+function PaperLayers() {
+  const layers = [
+    { offset: 15, fill: "#d5cec2" },
+    { offset: 12, fill: "#e5dfd5" },
+    { offset: 9, fill: "#ece6dc" },
+    { offset: 6, fill: "#f0ebe2" },
+    { offset: 3, fill: "#f5f1e9" },
+    { offset: 0, fill: "var(--color-paper, #f7f3eb)" },
+  ];
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 1600 42"
+      preserveAspectRatio="none"
+      className="
+        pointer-events-none
+        block h-full w-full
+      "
+    >
+      <path
+        d="
+          M0 0 H1600 V30
+          C1320 38 1050 36 800 29
+          C550 36 280 38 0 30
+          Z
+        "
+        fill="#c9c0b3"
+      />
+
+      {layers.map(({ offset, fill }) => (
+        <path
+          key={offset}
+          d={`
+            M0 0 H1600 V${9 + offset}
+
+            C1400 ${18 + offset}
+             1100 ${19 + offset}
+             800 ${5 + offset}
+
+            C500 ${19 + offset}
+             200 ${18 + offset}
+             0 ${9 + offset}
+
+            Z
+          `}
+          fill={fill}
+          stroke="#b8ad9e"
+          strokeOpacity="0.35"
+          strokeWidth="0.6"
+          vectorEffect="non-scaling-stroke"
+        />
+      ))}
+
+      <path
+        d="M800 0V20"
+        stroke="#40372f"
+        strokeOpacity="0.07"
+      />
+    </svg>
+  );
+}
+
+// --------------------------------------------------
+// Central TARTIQUE binding
+// --------------------------------------------------
+
+function CatalogueSpine() {
   return (
     <div
       className="
-        mx-auto mt-4
-        flex w-full max-w-[2000px]
-        items-center justify-between
-        px-1 lg:mt-5
+        relative flex min-h-0
+        w-9 shrink-0
+        flex-col items-center
+        border-x border-ink/[0.06]
+        bg-[#eee9df]
+        py-[clamp(10px,3.5dvh,36px)]
+        sm:w-[60px]
+        lg:w-[92px]
+        xl:w-[108px]
       "
     >
-      <span className="micro-label text-muted">
-        Art — 01
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-0
+          bg-[linear-gradient(90deg,rgba(41,37,31,0.05),transparent_28%,rgba(255,255,255,0.18)_50%,transparent_72%,rgba(41,37,31,0.05))]
+        "
+      />
+
+      <span
+        aria-hidden="true"
+        className="
+          relative
+          h-[clamp(8px,3dvh,30px)]
+          w-px shrink-0
+          bg-accent/70
+        "
+      />
+
+      <h1
+        aria-label="Tartique"
+        className="
+          relative flex min-h-0
+          flex-1 flex-col
+          items-center justify-evenly
+          py-2 font-display
+          text-[clamp(14px,min(3.5vw,5.3dvh),60px)]
+          font-medium leading-none
+          tracking-[-0.04em]
+        "
+      >
+        {BRAND.split("").map((letter, index) => (
+          <span key={index} aria-hidden="true">
+            {letter}
+          </span>
+        ))}
+      </h1>
+
+      <span
+        aria-hidden="true"
+        className="
+          relative
+          h-[clamp(8px,3dvh,30px)]
+          w-px shrink-0
+          bg-accent/70
+        "
+      />
+    </div>
+  );
+}
+
+// --------------------------------------------------
+// Collection labels
+// --------------------------------------------------
+
+function CollectionLabel({
+  number,
+  children,
+}: {
+  number: string;
+  children: string;
+}) {
+  return (
+    <div
+      className="
+        flex min-w-0 items-center
+        justify-between gap-2
+      "
+    >
+      <div className="flex min-w-0 items-center gap-3">
+        <span
+          className="
+            font-display text-sm
+            italic leading-none
+            text-accent sm:text-lg
+          "
+        >
+          {number}
+        </span>
+
+        <span
+          aria-hidden="true"
+          className="
+            hidden h-px w-6
+            bg-accent/40 lg:block
+          "
+        />
+
+        <span
+          className="
+            hidden text-[9px]
+            font-medium uppercase
+            tracking-[0.16em]
+            text-muted md:block
+          "
+        >
+          {children}
+        </span>
+      </div>
+
+      <Arrow
+        className="
+          size-[clamp(16px,3.5dvh,26px)]
+          shrink-0 text-accent
+          transition-transform duration-300
+          group-hover:translate-x-0.5
+          group-hover:-translate-y-0.5
+          motion-reduce:transform-none
+        "
+      />
+    </div>
+  );
+}
+
+// --------------------------------------------------
+// Responsive collection photography
+// --------------------------------------------------
+
+function CollectionImage({
+  kind,
+}: {
+  kind: "art" | "decor";
+}) {
+  return (
+    <figure
+      className="
+        relative m-0
+        min-h-0 min-w-0
+        overflow-hidden
+        bg-[#ddd4c7]
+      "
+    >
+      <img
+        src={imageUrl(IMAGES[kind], 1200)}
+        srcSet={[480, 800, 1200, 1600]
+          .map(
+            (width) =>
+              `${imageUrl(IMAGES[kind], width)} ${width}w`,
+          )
+          .join(", ")}
+        sizes="
+          (min-width: 2080px) 890px,
+          (min-width: 1024px) 42vw,
+          44vw
+        "
+        alt={
+          kind === "art"
+            ? "Floral still life painting"
+            : "Furniture and objects in a warm, sunlit interior"
+        }
+        loading="eager"
+        fetchPriority={kind === "art" ? "high" : "auto"}
+        decoding="async"
+        className="
+          absolute inset-0
+          h-full w-full
+          object-cover object-center
+          transition-transform
+          duration-700 ease-editorial
+          group-hover:scale-[1.025]
+          motion-reduce:transform-none
+        "
+      />
+
+      <span
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-0
+          ring-1 ring-inset
+          ring-ink/[0.06]
+        "
+      />
+    </figure>
+  );
+}
+
+// --------------------------------------------------
+// Collection footer
+// --------------------------------------------------
+
+function CollectionFooter({
+  kind,
+  caption,
+}: {
+  kind: "art" | "decor";
+  caption: string;
+}) {
+  return (
+    <div
+      className="
+        flex min-w-0 items-center
+        justify-between gap-2
+        border-t border-ink/10
+        pt-[var(--page-gap)]
+      "
+    >
+      <span
+        className="
+          shrink-0 text-[9px]
+          font-medium uppercase
+          tracking-[0.10em]
+          text-accent
+          underline-offset-4
+          group-hover:underline
+          sm:text-[10px]
+          sm:tracking-[0.16em]
+        "
+      >
+        Discover {kind === "art" ? "art" : "décor"}
       </span>
 
       <span
         className="
           hidden font-display
-          text-base italic
-          text-accent sm:block
+          text-[clamp(12px,1.7dvh,16px)]
+          italic text-muted
+          xl:block
+          [@media(max-height:650px)]:hidden
         "
       >
-        The Collection
-      </span>
-
-      <span className="micro-label text-muted">
-        Décor — 02
+        {caption}
       </span>
     </div>
   );
 }
 
-// ==================================================
-// TARTIQUE — HOMEPAGE
-// ==================================================
+// --------------------------------------------------
+// Left page — Art
+// --------------------------------------------------
+
+function ArtPage() {
+  return (
+    <Link
+      to="/art"
+      aria-label="Discover the art collection"
+      className="
+        group relative grid
+        min-h-0 min-w-0 flex-1
+        grid-rows-[auto_auto_minmax(0,1fr)_auto]
+        gap-[var(--page-gap)]
+        bg-paper
+        px-[var(--page-x)]
+        py-[var(--page-y)]
+        focus-visible:z-30
+        focus-visible:outline-2
+        focus-visible:outline-accent
+        focus-visible:-outline-offset-4
+      "
+    >
+      <CollectionLabel number="01">
+        The collected works
+      </CollectionLabel>
+
+      <div
+        className="
+          flex min-w-0 items-end
+          justify-between gap-3
+        "
+      >
+        <h2
+          className="
+            font-display
+            text-[clamp(40px,min(10vw,16dvh),176px)]
+            font-medium leading-[0.95]
+            tracking-[-0.075em]
+          "
+        >
+          Art
+          <span className="text-accent">.</span>
+        </h2>
+
+        <p
+          className="
+            mb-1 hidden max-w-28
+            text-right font-display
+            text-[clamp(13px,2dvh,20px)]
+            italic leading-snug
+            text-muted
+            xl:block
+            [@media(max-height:650px)]:hidden
+          "
+        >
+          Beyond the
+          <br />
+          ordinary.
+        </p>
+      </div>
+
+      <CollectionImage kind="art" />
+
+      <CollectionFooter
+        kind="art"
+        caption="A world of expression"
+      />
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-y-0 right-0
+          w-[4%]
+          bg-linear-to-l
+          from-ink/[0.045]
+          to-transparent
+        "
+      />
+    </Link>
+  );
+}
+
+// --------------------------------------------------
+// Right page — Décor
+// --------------------------------------------------
+
+function DecorPage() {
+  return (
+    <Link
+      to="/decor"
+      aria-label="Discover the home décor collection"
+      className="
+        group relative grid
+        min-h-0 min-w-0 flex-1
+        grid-rows-[auto_minmax(0,1fr)_auto_auto]
+        gap-[var(--page-gap)]
+        bg-paper
+        px-[var(--page-x)]
+        py-[var(--page-y)]
+        focus-visible:z-30
+        focus-visible:outline-2
+        focus-visible:outline-accent
+        focus-visible:-outline-offset-4
+      "
+    >
+      <CollectionLabel number="02">
+        Objects for living
+      </CollectionLabel>
+
+      <CollectionImage kind="decor" />
+
+      <div className="min-w-0">
+        <p
+          className="
+            mb-1 font-display
+            text-[clamp(12px,2.1dvh,22px)]
+            italic leading-tight
+            text-accent
+          "
+        >
+          The art of living
+        </p>
+
+        <h2
+          className="
+            font-display
+            text-[clamp(32px,min(7.7vw,12.8dvh),140px)]
+            font-medium leading-[1.02]
+            tracking-[-0.065em]
+          "
+        >
+          Décor
+          <span className="text-accent">.</span>
+        </h2>
+      </div>
+
+      <CollectionFooter
+        kind="decor"
+        caption="Objects with character"
+      />
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute inset-y-0 left-0
+          w-[4%]
+          bg-linear-to-r
+          from-ink/[0.045]
+          to-transparent
+        "
+      />
+    </Link>
+  );
+}
+
+// --------------------------------------------------
+// Catalogue index
+// --------------------------------------------------
+
+function CatalogueIndex() {
+  return (
+    <footer
+      className="
+        mx-auto flex h-full min-w-0
+        w-full max-w-[2000px]
+        items-center justify-between gap-2
+        text-[8px] font-medium
+        uppercase tracking-[0.15em]
+        text-muted sm:text-[9px]
+      "
+    >
+      <span>01 — Art</span>
+
+      <span className="hidden items-center gap-4 sm:flex">
+        <span className="hidden lg:block">
+          Edition No. 01
+        </span>
+
+        <span
+          className="
+            font-display
+            text-[clamp(12px,1.9dvh,18px)]
+            font-normal normal-case
+            italic tracking-normal
+          "
+        >
+          Curated for the curious.
+        </span>
+      </span>
+
+      <span>Décor — 02</span>
+    </footer>
+  );
+}
+
+// --------------------------------------------------
+// Homepage — one viewport, one height budget
+// --------------------------------------------------
 
 export default function Home() {
   return (
     <main
       className="
-        relative flex min-h-dvh
-        flex-col overflow-hidden
-        bg-canvas text-ink
+        grid h-dvh min-h-0
+        w-full max-w-full
+        grid-rows-[var(--header-height)_minmax(0,1fr)_var(--index-height)]
+        overflow-clip
+        bg-canvas px-4
+        font-body text-ink
+        sm:px-6 lg:px-10
+
+        [--header-height:72px]
+        [--index-height:36px]
+        [--top-space:20px]
+        [--bottom-space:12px]
+        [--paper-edge:18px]
+
+        [--page-x:clamp(12px,3.2vw,56px)]
+        [--page-y:clamp(12px,3dvh,32px)]
+        [--page-gap:clamp(8px,1.7dvh,18px)]
+
+        sm:[--paper-edge:24px]
+
+        lg:[--header-height:76px]
+        lg:[--index-height:40px]
+        lg:[--top-space:24px]
+        lg:[--bottom-space:15px]
+        lg:[--paper-edge:30px]
+
+        [@media(max-height:650px)]:[--header-height:64px]
+        [@media(max-height:650px)]:[--index-height:28px]
+        [@media(max-height:650px)]:[--top-space:18px]
+        [@media(max-height:650px)]:[--bottom-space:8px]
+        [@media(max-height:650px)]:[--paper-edge:18px]
+        [@media(max-height:650px)]:[--page-y:10px]
+        [@media(max-height:650px)]:[--page-gap:8px]
       "
     >
-      {/* Minimal navigation */}
-
       <HomeNavigation />
 
-      {/* Main catalogue section */}
-
+      {/* The book uses the space remaining between header and footer. */}
       <section
         aria-label="Explore the Tartique catalogue"
         className="
-          relative flex flex-1
-          flex-col justify-center
-          px-4 pt-4 pb-5
-          sm:px-6 sm:pt-5
-          lg:px-10 lg:pt-6 lg:pb-6
+          grid min-h-0 min-w-0
+          place-items-center
+          pt-[var(--top-space)]
+          pb-[var(--bottom-space)]
         "
       >
-        {/* Complete open catalogue */}
-
         <div
           className="
-            relative isolate mx-auto
-            flex w-full max-w-[2000px]
-            flex-col
+            relative isolate grid
+            h-full max-h-[1130px] min-h-0
+            w-full max-w-[2000px]
+            grid-rows-[minmax(0,1fr)_var(--paper-edge)]
           "
         >
-          {/* Hardcover and side paper layers */}
-
-          <BookEdges />
-
-          {/* Curved upper paper edges */}
+          <BookCover />
 
           <BookTopEdges />
-
-          {/* Main catalogue surfaces */}
 
           <div
             className="
               relative flex
-              h-[72svh] min-h-[440px]
-              max-h-[1100px]
-              w-full overflow-hidden
+              min-h-0 min-w-0
               bg-paper
-              sm:h-[76svh]
-              lg:h-[calc(100svh-185px)]
             "
           >
-            {/* LEFT — ART */}
-
             <ArtPage />
-
-            {/* CENTER — TARTIQUE */}
 
             <CatalogueSpine />
 
-            {/* RIGHT — HOME DÉCOR */}
-
             <DecorPage />
 
-            {/* Outer edge shading */}
-
-            <OuterPageShading />
+            <div
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute inset-0
+                shadow-[inset_8px_0_12px_-12px_rgba(41,37,31,0.3),inset_-8px_0_12px_-12px_rgba(41,37,31,0.3)]
+              "
+            />
           </div>
-
-          {/* Continuous bottom paper curves */}
 
           <PaperLayers />
         </div>
-
-        {/* Catalogue numbering */}
-
-        <CatalogueIndex />
       </section>
+
+      <CatalogueIndex />
     </main>
   );
 }
