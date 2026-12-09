@@ -4,6 +4,7 @@ export default [
 	
 	index('routes/home.tsx'),
 	route('shop', 'routes/shop.tsx'),
+	route('art', 'routes/art.tsx'),
 	route('women', 'routes/women.tsx'),
 	route('men', 'routes/men.tsx'),
 	route('watches', 'routes/watches.tsx'),
