@@ -24,7 +24,7 @@ export function meta() {
 const BRAND = "TARTIQUE";
 
 const IMAGES = {
-  art: "https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5",
+  art: "https://images.unsplash.com/photo-1694369999828-7e5338ddd317",
 
   artSecondary:
     "https://images.unsplash.com/photo-1761054246924-2f747bcfb7f3",
