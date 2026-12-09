@@ -18,7 +18,7 @@ export default [
 	route('about', 'routes/about.tsx'),
 	route('contact', 'routes/contact.tsx'),
 	route('faq', 'routes/faq.tsx'),
-	route('shipping-returns', 'routes/shipping-returns.tsx'),
+	 
 	route('jewelry-care', 'routes/jewelry-care.tsx'),
 	 
 
