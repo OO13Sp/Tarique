@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react'
 import {
   data,
   isRouteErrorResponse,
@@ -10,12 +11,12 @@ import {
   useRouteError,
 } from 'react-router'
 
-import type { Route } from './+types/root'
+import  { type Route } from './+types/root'
 
 import faviconAssetUrl from './assets/favicons/favicon.svg'
+import ThemeToggle from './components/theme-toggle'
 import tailwindStyleSheetUrl from './styles/tailwind.css?url'
 
-import ThemeToggle from './components/theme-toggle'
 
 import { getEnv } from './utils/env.server'
 import { getDomainUrl } from './utils/misc'
@@ -151,6 +152,7 @@ function Document({
         />
 
         <ScrollRestoration />
+        <Analytics />
       </body>
     </html>
   )
