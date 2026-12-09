@@ -22,6 +22,7 @@
     "@forge42/seo-tools": "^1.4.5",
     "@react-router/node": "^7.9.4",
     "@react-router/serve": "^7.9.4",
+    "@vercel/analytics": "^2.0.1",
     "@vitejs/plugin-rsc": "^0.5.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
