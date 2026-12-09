@@ -564,7 +564,15 @@ export default function Art() {
   const [studioOpen, setStudioOpen] = useState(false);
   const closeInspector = () => setInspected(null);
   return (
-    <main className="relative isolate min-h-screen bg-canvas text-ink">
+    <main className="tartique-art-theme relative isolate min-h-screen bg-canvas text-ink">
+      <style>{`
+        .tartique-art-theme, .tartique-art-theme :where(section,article,header,footer,aside,button,a,h1,h2,h3,p,span){
+          transition-property:background-color,color,border-color,box-shadow;
+          transition-duration:950ms;
+          transition-timing-function:cubic-bezier(.22,1,.36,1);
+        }
+        @media(prefers-reduced-motion:reduce){.tartique-art-theme,.tartique-art-theme :where(section,article,header,footer,aside,button,a,h1,h2,h3,p,span){transition-duration:0ms!important}}
+      `}</style>
       <style>{`@media (prefers-reduced-motion: reduce) {
         #collection article *, #collection article { transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
       }`}</style>
